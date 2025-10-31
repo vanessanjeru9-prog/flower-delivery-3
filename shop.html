@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Floral Heaven</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    .products {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #fff8fb;
+}
+
+.products h2 {
+  font-size: 32px;
+  color: #e91e63;
+  margin-bottom: 10px;
+}
+
+.products p {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+/* Grid layout for products */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Product card */
+.product {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 15px;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.product img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.img-rose bouquet {
+  background-image: url('images/rose bouquet.jpg');
+  height: 250px;
+  background-size: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product h3 {
+  color: #333;
+  font-size: 20px;
+  margin: 10px 0;
+}
+
+.price {
+  color: #e91e63;
+  font-weight: bold;
+  font-size: 18px;
+  
+  
+}
+
+/* Add to Cart button */
+.btn {
+  background-color: #e91e63;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #d81b60;
+}
+</style>
+<body>
+    <header>
+    <div class="logo">Floral Heaven</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 🌷 Shop Section -->
+  <section class="products">
+    <h2>Our Flowers & Gifts</h2>
+    <p>Explore our wide range of fresh flowers and unique gifts for every special occasion.</p>
+
+    <div class="product-grid">
+      <div class="product">
+        <img src="images/rose_bouquet.jpg.jpg" alt="Rose Bouquet">
+        <h3>Rose Bouquet</h3>
+        <p class="price">KSh 2,000</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="images/luxury gift basket_bouquet.jpg.jpg " alt="Luxury Gift Basket">
+        <h3>Luxury Gift Basket</h3>
+        <p class="price">KSh 3,800</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="images/love combo_bouquet.jpg.jpg" alt="Love Combo">
+        <h3>Love Combo</h3>
+        <p class="price">KSh 4,200</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="images/chocolate gift box_bouquet.jpg.jpg" alt="Chocolate Gift Box">
+        <h3>Chocolate Gift Box</h3>
+        <p class="price">KSh 1,500</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="images/sunflower vase_bouquet.jpg.jpg" alt="Sunflower Vase">
+        <h3>Sunflower Vase</h3>
+        <p class="price">KSh 2,300</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product">
+        <img src="images/birthday cake and flowers_bouquet.jpg.jpg" alt="Birthday Cake & Flowers">
+        <h3>Birthday Cake & Flowers</h3>
+        <p class="price">KSh 3,500</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🌼 Footer -->
+  <footer>
+    <p>&copy; 2025 Floral Heaven | All Rights Reserved | Designed by Vanessa Nyawira ©</p>
+  </footer>
+<script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  // 🌷 Select all Add to Cart buttons
+  const addButtons = document.querySelectorAll(".btn");
+
+  addButtons.forEach(button => {
+    button.addEventListener("click", (event) => {
+      const product = event.target.parentElement;
+      const name = product.querySelector("h3").textContent;
+      const price = product.querySelector(".price").textContent;
+      const image = product.querySelector("img").src;
+
+      // Create product object
+      const item = { name, price, image };
+
+      // Add to cart array
+      cart.push(item);
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      alert(`${name} has been added to your cart! 🛒`);
+    });
+  });
+</script>
+    
+</body>
+</html>

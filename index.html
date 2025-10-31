@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floral Heaven</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<style>
+    body {
+    font-family: 'Poppins',  sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fff8fb;
+    color: #1b1414;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #deb1ce;
+    padding: 10px 50px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+}
+
+nav ul li a:hover {
+    color: #fff;
+}
+
+/* Hero Section */
+.hero {
+    background-image: url('https://i.imgur.com/jtVq5oU.jpg');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    padding: 100px 20px;
+    color: rgb(114, 41, 41);
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    background-color: #ff69b4;
+    color: rgb(31, 29, 29);
+    padding: 10px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: #e75480;
+}
+
+/* Products */
+.products {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.products h2 {
+    margin-bottom: 30px;
+}
+
+.product-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.product {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 15px;
+    width: 250px;
+    transition: transform 0.2s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+}
+
+.product img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.product h3 {
+    margin: 10px 0 5px;
+}
+
+button {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #e75480;
+}
+
+/* About Section */
+.about {
+    text-align: center;
+    background-color: #ffe4ec;
+    padding: 50px 20px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background-color: #ffb6c1;
+    padding: 10px 0;
+    font-weight: 500;
+}
+</style>
+<body>
+    <header>
+        <div class="logo">🌺 Floral Heaven</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="occasion.html">Occasions</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Send Love Through Flowers & Gifts</h1>
+            <p>Fresh blooms, chocolates, and personalized gifts delivered to your loved ones.</p>
+            <a href="shop.html" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <h2>Featured Products</h2>
+        <div class="product-grid">
+            <div class="product">
+                <img src="images/featured products_bouquet.jpg.jpg" alt="Rose Bouquet">
+                <h3>Rose Bouquet</h3>
+                <p>Ksh 2,500</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product">
+                <img src="images/luxury gift hamper_bouquet.jpg.jpg" alt="Gift Hamper">
+                <h3>Luxury Gift Hamper</h3>
+                <p>Ksh 4,000</p>
+                <button>Add to Cart</button>
+            </div>
+            <div class="product">
+                <img src="images/chocolate box_bouquet.jpg.jpg" alt="Chocolate Box">
+                <h3>Chocolate Box</h3>
+                <p>Ksh 1,800</p>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <h2>Why Choose Us?</h2>
+        <p>We deliver smiles across Kenya with beautiful flowers and thoughtful gifts. 
+           Whether it’s a birthday, anniversary, or making special memories. Floral Heaven makes every moment magical.</p>
+    </section>
+
+     <section class="occasions">
+    <h2>Shop by Occasion</h2>
+    <div class="occasion-grid">
+      <div class="occasion">
+        <img src="images/birthday occassion_bouquet.jpg.jpg" alt="Birthday" width="300px" height="300px">
+        <h3>Birthday</h3>
+      </div>
+      <div class="occasion">
+        <img src="images/Anniversary setup_bouquet.jpg.jpg" alt="Anniversary" width="300px" height="300px">
+        <h3>Anniversary</h3>
+      </div>
+      <div class="occasion">
+        <img src="images/love and romance setup_bouquet.jpg.jpg" alt="Love & Romance" width="300px" height="300px">
+        <h3>Love & Romance</h3>
+      </div>
+      <div class="occasion">
+        <img src="images/graduation setup_bouquet.jpg.jpg" alt="Graduation" width="300px" height="300px">
+        <h3>Graduation</h3>
+      </div>
+      <div class="occasion">
+        <img src="images/Get well soon setup_bouquet.jpg.jpg" alt="Get Well Soon" width="300px" height="300px">
+        <h3>Get Well Soon</h3>
+      </div>
+    </div>
+  </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Floral Heaven | Designed by Vanessa Nyawira</p>
+    </footer>
+        
+</body>
+</html>

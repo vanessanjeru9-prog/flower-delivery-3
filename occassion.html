@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Occasion - Floral Heaven</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    .occasion {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #fff8fb;
+}
+
+.occasion h2 {
+  color: #e91e63;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.occasion p {
+  color: #555;
+  margin-bottom: 40px;
+}
+
+.occasion-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.occasion-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  width: 260px;
+  transition: transform 0.3s ease;
+}
+
+.occasion-card:hover {
+  transform: translateY(-8px);
+}
+
+.occasion-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.occasion-card h3 {
+  color: #e91e63;
+  margin: 15px 0 5px;
+}
+
+.occasion-card p {
+  padding: 0 15px 15px;
+  color: #444;
+}
+
+.occasion-card .btn {
+  display: inline-block;
+  margin-bottom: 15px;
+  background-color: #e91e63;
+  color: white;
+  border-radius: 20px;
+  padding: 8px 16px;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.occasion-card .btn:hover {
+  background-color: #d81b60;
+}
+</style>
+    /* 🌷 Occasion Page */
+<body>
+     <header>
+    <div class="logo">Floral Heaven</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="occasion.html" class="active">Occasions</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 🌷 Occasion Section -->
+  <section class="occasion">
+    <h2>Shop by Occasion 🎉</h2>
+    <p>Celebrate every moment with beautiful flowers and thoughtful gifts for any special occasion.</p>
+
+    <div class="occasion-container">
+
+      <!-- Birthday -->
+      <div class="occasion-card" data-category="birthday">
+        <img src="images/birthday occassion_bouquet.jpg.jpg" alt="Birthday Flowers">
+        <h3>Birthday</h3>
+        <p>Make their birthday extra special with bright blooms and sweet surprises.</p>
+        <a href="shop.html?category=birthday"class="btn">Add to cart</a>
+      </div>
+
+      <!-- Wedding -->
+      <div class="occasion-card">
+        <img src="images/wedding setup_bouquet.jpg.jpg" alt="Wedding Flowers">
+        <h3>Wedding</h3>
+        <p>Elegant bouquets and centerpieces to make your big day unforgettable.</p>
+        <a href="shop.html?category=wedding" class="btn">Add to cart</a>
+      </div>
+
+      <!-- Anniversary -->
+      <div class="occasion-card">
+        <img src="images/anniversary 2 setup_bouquet.jpg.jpg" alt="Anniversary Flowers">
+        <h3>Anniversary</h3>
+        <p>Say “I love you” with romantic roses and thoughtful gift baskets.</p>
+        <a href="shop.html?category=anniversary" class="btn">Add to cart</a>
+      </div>
+
+      <!-- Valentine’s -->
+      <div class="occasion-card">
+        <img src="images/valentines day setup_bouquet.jpg.jpg" alt="Valentine Flowers">
+        <h3>Valentine’s Day</h3>
+        <p>Express your love and admiration with our romantic Valentine collection.</p>
+        <a href="shop.html?category=valentines" class="btn">Add to cart</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 🌼 Footer -->
+  <footer>
+    <p>&copy; 2025 Floral Heaven | All Rights Reserved | Designed by Vanessa Nyawira ©</p>
+  </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get("category");
+
+    if (category) {
+      const items = document.querySelectorAll(".product-card");
+      items.forEach(item => {
+        const productCategory = item.getAttribute("data-category");
+        if (productCategory !== category) {
+          item.style.display = "none";
+        }
+      });
+    }
+  });
+
+  // 🌼 ADD TO CART FUNCTIONALITY
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const addButtons = document.querySelectorAll(".btn");
+
+  addButtons.forEach(button => {
+    button.addEventListener("click", (event) => {
+      const product = event.target.parentElement;
+      const name = product.querySelector("h3").textContent;
+      const price = product.querySelector(".price").textContent;
+      const image = product.querySelector("img").src;
+
+      const item = { name, price, image };
+      cart.push(item);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${name} has been added to your cart! 🛒`);
+    });
+  });
+  </script>
+    
+</body>
+</html>

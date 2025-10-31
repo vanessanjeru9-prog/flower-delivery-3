@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Floral Heaven</title>
+     <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<style>
+    .checkout {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.checkout h2 {
+  color: #e91e63;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.checkout-form {
+  background-color: #fff;
+  width: 90%;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.form-group textarea {
+  resize: none;
+  height: 100px;
+}
+
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.place-order-btn {
+  display: block;
+  width: 100%;
+  background-color: #e91e63;
+  color: white;
+  border: none;
+  padding: 14px 0;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.place-order-btn:hover {
+  background-color: #d81b60;
+}
+</style>
+<body>
+    <header>
+    <div class="logo"><i class="fa-solid fa-spa"></i> Bloom & Gift</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="checkout.html" class="active">Checkout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Checkout Section -->
+  <section class="checkout">
+    <h2>Checkout</h2>
+    <p>Please fill in your delivery details to complete your order.</p>
+
+    <form class="checkout-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="07xx xxx xxx" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="address">Delivery Address</label>
+        <textarea id="address" placeholder="Enter full delivery address" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="delivery">Delivery Option</label>
+        <select id="delivery" required>
+          <option value="">-- Select Delivery Type --</option>
+          <option value="same-day">Same Day Delivery (Ksh 500)</option>
+          <option value="next-day">Next Day Delivery (Ksh 300)</option>
+          <option value="pickup">Store Pickup (Free)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Payment Method</label>
+        <div class="payment-options">
+          <label><input type="radio" name="payment" required> M-Pesa</label>
+          <label><input type="radio" name="payment"> Credit/Debit Card</label>
+          <label><input type="radio" name="payment"> Cash on Delivery</label>
+        </div>
+      </div>
+
+      <button type="submit" class="place-order-btn">Place Order</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Floral Heaven | Designed by Vanessa Nyawira ©</p>
+  </footer>
+
+</body>
+</html>
+
